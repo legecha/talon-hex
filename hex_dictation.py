@@ -3,8 +3,8 @@ import subprocess
 
 from talon import Module, actions, clip, settings
 
-# Hex transcribes the end phrase too, e.g. "Hex stop." or "hex-stop": drop it and everything after it
-END_PHRASE = re.compile(r"[\s,]*\bhex[\s-]*stop\b.*$", re.IGNORECASE | re.DOTALL)
+# Hex transcribes the end phrase too, e.g. "Hex stop." or "hex-shift-return": drop it and everything after it
+END_PHRASE = re.compile(r"[\s,]*\bhex[\s-]*(?:(?:command|shift)[\s-]*)?(?:stop|return)\b.*$", re.IGNORECASE | re.DOTALL)
 
 mod = Module()
 mod.mode("hex_dictation", desc="Hex is recording; only the end and cancel phrases are active")
@@ -44,13 +44,15 @@ class Actions:
         actions.mode.disable("command")
         actions.mode.enable("user.hex_dictation")
 
-    def hex_dictation_end():
-        """Stop the Hex dictation, paste the transcript without the end phrase and return to command mode"""
+    def hex_dictation_end(key: str = ""):
+        """Stop the Hex dictation, paste the transcript without the end phrase, press key if given and return to command mode"""
         result = run_hex("stop", "--print")
         command_mode()
         text = END_PHRASE.sub("", result.stdout.strip())
         if result.returncode == 0 and text:
             paste(text)
+            if key:
+                actions.key(key)
 
     def hex_dictation_cancel():
         """Discard the Hex dictation and return to command mode"""

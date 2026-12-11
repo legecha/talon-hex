@@ -8,9 +8,14 @@ Control [Hex](https://anoma.ly/hex) dictation by voice from [Talon](https://talo
 | --- | --- |
 | `hex start` | Hex starts a locked recording. Talon switches to a mode that ignores everything except the two commands below. |
 | `hex stop` | Hex stops and transcribes. The transcript is pasted without "hex stop" (or anything said after it), and Talon returns to command mode. |
+| `hex return` | As `hex stop`, then presses Return. |
+| `hex command return` | As `hex stop`, then presses ⌘Return. |
+| `hex shift return` | As `hex stop`, then presses ⇧Return. |
 | `hex cancel` | Hex discards the recording and Talon returns to command mode. |
 
-`hex stop` and `hex cancel` work anywhere in a sentence, with or without a pause around them.
+All of these work anywhere in a sentence, with or without a pause around them.
+
+The return variants save a step after pasting: for example, Return to send a chat message, ⌘Return to send in apps that use it, or ⇧Return for a new line without sending. The key is only pressed if there was something to paste, so an empty recording can't send anything.
 
 If Talon is ever left in Hex dictation mode (for example, if you stop Hex with its own shortcut), say `hex cancel` to get back to command mode.
 
@@ -49,7 +54,7 @@ Hex also runs on Linux and Windows, but this hasn't been tested there. Please le
 
 ## Known limits
 
-- If Talon mishears "hex stop" (for example, hearing only "stop" when it's mumbled), nothing happens. Say it again.
+- If Talon mishears an end phrase (for example, hearing only "stop" when it's mumbled), nothing happens. Say it again.
 - Talon waits for Hex to finish transcribing before it pastes. In testing this has been well under a second.
 
 ## Contributing
